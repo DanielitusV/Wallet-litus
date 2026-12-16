@@ -1,0 +1,18 @@
+.idea/
+*.iml
+
+out/
+target/
+*.class
+
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+*.log
+
+.env
+
+# Entorno de pruebas
+sandbox/
