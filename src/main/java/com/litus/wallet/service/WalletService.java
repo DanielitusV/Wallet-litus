@@ -5,19 +5,25 @@ import com.litus.wallet.model.Transaction;
 import com.litus.wallet.model.TransactionType;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 public class WalletService {
+    private final List<Transaction> transactions = new ArrayList<>();
+
     public void registerExpense(Account account, BigDecimal amount, String category) {
         if (account == null) {
             throw new IllegalArgumentException("La cuenta no puede ser nula");
         }
 
-        new Transaction(TransactionType.EXPENSE, amount, category);
-        boolean success = account.withdraw(amount);
+        Transaction transaction = new Transaction(
+                TransactionType.EXPENSE, amount, category, account, null);
 
-        if (!success) {
+        if (!account.withdraw(amount)) {
             throw new IllegalArgumentException("Saldo insuficiente");
         }
+
+        transactions.add(transaction);
     }
 
     public void registerIncome(Account account, BigDecimal amount) {
@@ -25,8 +31,11 @@ public class WalletService {
             throw new IllegalArgumentException("La cuenta no puede ser nula");
         }
 
-        new Transaction(TransactionType.INCOME, amount, null);
+        Transaction transaction = new Transaction(
+                TransactionType.INCOME, amount, null, null, account);
+
         account.deposit(amount);
+        transactions.add(transaction);
     }
 
     public void transfer(Account from, Account to, BigDecimal amount) {
@@ -46,7 +55,15 @@ public class WalletService {
             throw new IllegalArgumentException("Saldo insuficiente");
         }
 
+        Transaction transaction = new Transaction(
+                TransactionType.TRANSFER, amount, null, from, to);
         from.withdraw(amount);
         to.deposit(amount);
+
+        transactions.add(transaction);
+    }
+
+    public List<Transaction> getTransactions() {
+        return List.copyOf(transactions);
     }
 }
