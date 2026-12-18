@@ -40,4 +40,32 @@ public class WalletServiceTest {
 
         assertEquals(new BigDecimal("100"), account.getBalance());
     }
+
+    @Test
+    public void shouldRegisterIncome() {
+        service.registerIncome(
+                account,
+                new BigDecimal("50")
+        );
+
+        assertEquals(new BigDecimal("150"), account.getBalance());
+    }
+
+    @Test
+    public void shouldRejectNegativeIncome() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.registerIncome(account, new BigDecimal("-50"));
+        });
+
+        assertEquals(new BigDecimal("100"), account.getBalance());
+    }
+
+    @Test
+    public void shouldRejectZeroIncome() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.registerIncome(account, BigDecimal.ZERO);
+        });
+
+        assertEquals(new BigDecimal("100"), account.getBalance());
+    }
 }

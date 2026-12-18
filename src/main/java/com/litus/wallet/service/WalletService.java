@@ -19,4 +19,13 @@ public class WalletService {
             throw new IllegalArgumentException("Saldo insuficiente");
         }
     }
+
+    public void registerIncome(Account account, BigDecimal amount) {
+        if (account == null) {
+            throw new IllegalArgumentException("La cuenta no puede ser nula");
+        }
+
+        new Transaction(TransactionType.INCOME, amount, null);
+        account.deposit(amount);
+    }
 }
