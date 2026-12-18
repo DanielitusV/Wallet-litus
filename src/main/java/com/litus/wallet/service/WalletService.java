@@ -28,4 +28,25 @@ public class WalletService {
         new Transaction(TransactionType.INCOME, amount, null);
         account.deposit(amount);
     }
+
+    public void transfer(Account from, Account to, BigDecimal amount) {
+        if (from == null || to == null) {
+            throw new IllegalArgumentException("Cuenta(s) inválida(s)");
+        }
+
+        if (from.equals(to)) {
+            throw new IllegalArgumentException("La cuenta no puede ser igual");
+        }
+
+        if (amount == null || amount.signum() <= 0) {
+            throw new IllegalArgumentException("Monto inválido");
+        }
+
+        if (from.getBalance().compareTo(amount) < 0) {
+            throw new IllegalArgumentException("Saldo insuficiente");
+        }
+
+        from.withdraw(amount);
+        to.deposit(amount);
+    }
 }

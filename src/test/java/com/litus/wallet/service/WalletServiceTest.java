@@ -68,4 +68,47 @@ public class WalletServiceTest {
 
         assertEquals(new BigDecimal("100"), account.getBalance());
     }
+
+    @Test
+    public void shouldTransferMoney() {
+        Account savings = new Account ("Ahorro", new BigDecimal("50"));
+
+        service.transfer(account, savings, new BigDecimal("30"));
+
+        assertEquals(new BigDecimal("70"), account.getBalance());
+        assertEquals(new BigDecimal("80"), savings.getBalance());
+    }
+
+    @Test
+    public void shouldRejectTransferWithoutBalance() {
+        Account savings = new Account("Ahorro", new BigDecimal("50"));
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.transfer(account, savings, new BigDecimal("200"));
+        });
+
+        assertEquals(new BigDecimal("100"), account.getBalance());
+        assertEquals(new BigDecimal("50"), savings.getBalance());
+    }
+
+    @Test
+    public void shouldRejectSameAccountTransfer() {
+        assertThrows(IllegalArgumentException.class, () -> {
+           service.transfer(account, account, new BigDecimal("50"));
+        });
+
+        assertEquals(new BigDecimal("100"), account.getBalance());
+    }
+
+    @Test
+    public void shouldRejectZeroTransfer() {
+        Account savings = new Account("Ahorro", BigDecimal.ZERO);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.transfer(account, savings, BigDecimal.ZERO);
+        });
+
+        assertEquals(new BigDecimal("100"), account.getBalance());
+        assertEquals(BigDecimal.ZERO, savings.getBalance());
+    }
 }
