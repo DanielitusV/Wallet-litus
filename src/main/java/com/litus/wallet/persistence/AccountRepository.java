@@ -20,6 +20,12 @@ public class AccountRepository {
     }
 
     public void save(Account account) throws SQLException {
+        try (Connection connection = database.connect()) {
+            save(connection, account);
+        }
+    }
+
+    public void save(Connection connection, Account account) throws SQLException {
         String sql = """
                 INSERT INTO accounts (id, name, balance)
                 VALUES (?, ?, ?)
@@ -28,9 +34,7 @@ public class AccountRepository {
                     balance = excluded.balance
                 """;
 
-        try (Connection connection = database.connect();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
-
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, account.getId());
             statement.setString(2, account.getName());
             statement.setString(3, account.getBalance().toPlainString());

@@ -21,14 +21,20 @@ public class TransactionRepository {
     }
 
     public void save(Transaction transaction) throws SQLException {
+        try (Connection connection = database.connect()) {
+            save(connection, transaction);
+        }
+    }
+
+
+    public void save(Connection connection, Transaction transaction) throws SQLException {
         String sql = """
                 INSERT INTO transactions
                 (id, type, amount, category, from_account_id, to_account_id, created_at)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """;
 
-        try (Connection connection = database.connect();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, transaction.getId());
             statement.setString(2, transaction.getType().name());

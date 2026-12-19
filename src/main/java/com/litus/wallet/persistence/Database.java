@@ -56,4 +56,27 @@ public class Database {
             statement.executeUpdate(sqlTransactions);
         }
     }
+
+    public void inTransaction(SqlAction action) throws SQLException {
+        try (Connection connection = connect()) {
+            connection.setAutoCommit(false);
+
+            try {
+                action.execute(connection);
+                connection.commit();
+            } catch (SQLException | RuntimeException e) {
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackError) {
+                    e.addSuppressed(rollbackError);
+                }
+                throw e;
+            }
+        }
+    }
+
+    @FunctionalInterface
+    public interface SqlAction {
+        void execute(Connection connection) throws SQLException;
+    }
 }
