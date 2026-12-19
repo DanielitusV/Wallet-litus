@@ -1,0 +1,82 @@
+package com.litus.wallet.persistence;
+
+import com.litus.wallet.model.Account;
+
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AccountRepository {
+    private final Database database;
+
+    public AccountRepository(Database database) {
+        this.database = database;
+    }
+
+    public void save(Account account) throws SQLException {
+        String sql = """
+                INSERT INTO accounts (id, name, balance)
+                VALUES (?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    name = excluded.name,
+                    balance = excluded.balance
+                """;
+
+        try (Connection connection = database.connect();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, account.getId());
+            statement.setString(2, account.getName());
+            statement.setString(3, account.getBalance().toPlainString());
+
+            statement.executeUpdate();
+        }
+    }
+
+    public Optional<Account> findById(String id) throws SQLException {
+        String sql = "SELECT id, name, balance FROM accounts WHERE id = ?";
+
+        try (Connection connection = database.connect();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, id);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    Account account = new Account(
+                            result.getString("id"),
+                            result.getString("name"),
+                            new BigDecimal(result.getString("balance"))
+                    );
+
+                    return Optional.of(account);
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    public List<Account> findAll() throws SQLException {
+        String sql = "SELECT id, name, balance FROM accounts";
+        List<Account> accounts = new ArrayList<>();
+
+        try (Connection connection = database.connect();
+            PreparedStatement statement = connection.prepareStatement(sql);
+            ResultSet result = statement.executeQuery()) {
+
+            while (result.next()) {
+                accounts.add(new Account(
+                        result.getString("id"),
+                        result.getString("name"),
+                        new BigDecimal(result.getString("balance"))
+                ));
+            }
+        }
+        return accounts;
+    }
+}

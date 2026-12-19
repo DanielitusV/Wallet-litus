@@ -1,12 +1,18 @@
 package com.litus.wallet.model;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public class Account {
-    private String name;
+    private final String name;
     private BigDecimal balance;
+    private final String id;
 
     public Account(String name, BigDecimal initial) {
+        this(UUID.randomUUID().toString(), name, initial);
+    }
+
+    public Account(String id, String name, BigDecimal initial) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Nombre inválido");
         }
@@ -15,6 +21,7 @@ public class Account {
             throw new IllegalArgumentException("Saldo inicial inválido");
         }
 
+        this.id = id;
         this.name = name;
         this.balance = initial;
     }
@@ -36,6 +43,10 @@ public class Account {
         }
 
         return false;
+    }
+
+    public String getId() {
+        return this.id;
     }
 
     public String getName() {

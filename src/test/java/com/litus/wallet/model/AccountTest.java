@@ -53,4 +53,13 @@ public class AccountTest {
                 }
         );
     }
+
+    @Test
+    public void shouldGenerateUniqueIds() {
+        Account first = new Account("Papu", BigDecimal.ZERO);
+        Account second = new Account("Lince", BigDecimal.ZERO);
+
+        assertNotNull(first.getId());
+        assertNotEquals(first.getId(), second.getId());
+    }
 }
