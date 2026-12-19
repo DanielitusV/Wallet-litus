@@ -14,11 +14,20 @@ public class Database {
     }
 
     public Connection connect() throws SQLException {
-        return DriverManager.getConnection(url);
+        Connection connection = DriverManager.getConnection(url);
+
+        try (Statement statement = connection.createStatement()) {
+            statement.execute("PRAGMA foreign_keys = ON");
+        } catch (SQLException e) {
+            connection.close();
+            throw e;
+        }
+
+        return connection;
     }
 
     public void initialize() throws SQLException {
-        String sql = """
+        String sqlAccounts = """
                 CREATE TABLE IF NOT EXISTS accounts (
                     id TEXT PRIMARY KEY,
                     name TEXT NOT NULL,
@@ -26,10 +35,25 @@ public class Database {
                 )
                 """;
 
+        String sqlTransactions= """
+                CREATE TABLE IF NOT EXISTS transactions (
+                    id TEXT PRIMARY KEY,
+                    type TEXT NOT NULL,
+                    amount TEXT NOT NULL,
+                    category TEXT,
+                    from_account_id TEXT,
+                    to_account_id TEXT,
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (from_account_id) REFERENCES accounts(id),
+                    FOREIGN KEY (to_account_id) REFERENCES accounts(id)
+                )
+                """;
+
         try (Connection connection = connect();
             Statement statement = connection.createStatement()) {
 
-            statement.executeUpdate(sql);
+            statement.executeUpdate(sqlAccounts);
+            statement.executeUpdate(sqlTransactions);
         }
     }
 }
