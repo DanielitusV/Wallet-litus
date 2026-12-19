@@ -1,0 +1,20 @@
+.wallet {
+    -fx-background-color: #101827;
+}
+
+.label {
+    -fx-text-fill: #ffffff;
+}
+
+.title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: white;
+    -fx-padding: 12px 24px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
