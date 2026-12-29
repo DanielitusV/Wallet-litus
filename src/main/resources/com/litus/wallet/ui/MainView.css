@@ -1,20 +1,137 @@
-.wallet {
+/* Aplicación */
+.app {
     -fx-background-color: #101827;
 }
 
-.label {
-    -fx-text-fill: #ffffff;
+/* Barra lateral */
+.sidebar {
+    -fx-background-color: #0b1220;
+    -fx-padding: 30 20;
+    -fx-pref-width: 200;
 }
 
-.title {
-    -fx-font-size: 36px;
+.brand {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 30 0;
+}
+
+/* Navegación */
+.nav-button,
+.nav-active {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 18;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: white;
+}
+
+.nav-active {
+    -fx-background-color: #4f46e5;
+    -fx-text-fill: white;
+}
+
+/* Área principal */
+.main-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #101827;
+    -fx-border-color: transparent;
+}
+
+.main-scroll > .viewport {
+    -fx-background-color: #101827;
+}
+
+.content {
+    -fx-padding: 35;
+    -fx-spacing: 25;
+}
+
+.heading {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
     -fx-font-weight: bold;
 }
 
-.button {
-    -fx-background-color: #6366f1;
+.subtitle {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+}
+
+.section-title{
     -fx-text-fill: white;
-    -fx-padding: 12px 24px;
-    -fx-background-radius: 10px;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Tarjetas y paneles */
+.stat-card,
+.panel {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 16;
+    -fx-padding: 24;
+}
+
+.stat-card {
+    -fx-spacing: 12;
+}
+
+.stat-value,
+.income,
+.expense {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: white;
+}
+
+.income {
+    -fx-text-fill: #34d399;
+}
+
+.expense {
+    -fx-text-fill: #fb7185;
+}
+
+/* Hovers */
+.nav-active:hover {
+    -fx-background-color: #3666f1;
+}
+
+.stat-card:hover {
+    -fx-background-color: #233548;
+}
+
+.panel:hover {
+    -fx-background-color: #263449;
+}
+
+.nav-button:pressed,
+.nav-active:pressed {
+    -fx-background-color: #263449;
+}
+
+.action-button {
+    -fx-background-color: #4f46e5;
+    -fx-text-fill: white;
+    -fx-padding: 12 20;
+    -fx-background-radius: 10;
     -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color: #6366f1;
+}
+
+.action-button:pressed {
+    -fx-background-color: #3730a3;
 }

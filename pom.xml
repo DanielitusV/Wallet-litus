@@ -6,8 +6,8 @@
     <version>0.1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
-        <project.build.sourcEncoding>UFT-8</project.build.sourcEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UFT-8</project.build.sourceEncoding>
     </properties>
 
     <dependencies>
@@ -71,6 +71,7 @@
                     <mainClass>com.litus.wallet.WalletApp</mainClass>
                     <options>
                         <option>-Dfxmlkit.devmode=true</option>
+                        <option>--enable-native-access=javafx.graphics,ALL-UNNAMED</option>
                     </options>
                 </configuration>
             </plugin>
