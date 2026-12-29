@@ -7,11 +7,10 @@
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
-        <project.build.sourceEncoding>UFT-8</project.build.sourceEncoding>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <dependencies>
-
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -25,21 +24,18 @@
             <version>3.55.0.0</version>
         </dependency>
 
-        <!-- Interfaz gráfica -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>21.0.12</version>
         </dependency>
 
-        <!-- FXML -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
             <version>21.0.12</version>
         </dependency>
 
-        <!-- Hot Reload -->
         <dependency>
             <groupId>com.dlsc.fxmlkit</groupId>
             <artifactId>fxmlkit</artifactId>
@@ -51,7 +47,6 @@
             <artifactId>javafx-customcaption</artifactId>
             <version>1.0.1</version>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -60,6 +55,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.4</version>
+
+                <configuration>
+                    <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+                </configuration>
             </plugin>
 
             <plugin>
@@ -75,7 +74,6 @@
                     </options>
                 </configuration>
             </plugin>
-
         </plugins>
     </build>
 </project>
