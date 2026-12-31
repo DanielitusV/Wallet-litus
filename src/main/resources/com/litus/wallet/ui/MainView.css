@@ -303,3 +303,38 @@
 .wallet-dialog .button.danger-confirm:hover {
     -fx-background-color: #e11d48;
 }
+
+/* Resumen de cuentas */
+.account-summary-row {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 12;
+    -fx-background-color: #182233;
+    -fx-background-radius: 7;
+}
+
+.account-summary-row .account-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+}
+
+.account-summary-row .account-balance {
+    -fx-font-size: 17px;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #a5b4fc;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+    -fx-padding: 7 12;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #0f172a;
+}

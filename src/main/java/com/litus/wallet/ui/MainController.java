@@ -3,6 +3,8 @@ package com.litus.wallet.ui;
 import com.litus.wallet.model.Account;
 import com.litus.wallet.persistence.Database;
 import com.litus.wallet.service.PersistentWalletService;
+import com.litus.wallet.ui.accounts.AccountsController;
+import javafx.scene.control.ScrollPane;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ButtonBar;
@@ -11,13 +13,13 @@ import javafx.scene.control.Dialog;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.StageStyle;
 import javafx.stage.Window;
-import javafx.scene.control.Button;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.control.Button;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -38,7 +40,22 @@ public class MainController {
     private Label totalBalanceLabel;
 
     @FXML
-    private VBox accountsContainer;
+    private VBox dashboardAccountsSummary;
+
+    @FXML
+    private AccountsController accountsPageListController;
+
+    @FXML
+    private ScrollPane dashboardPage;
+
+    @FXML
+    private ScrollPane accountsPage;
+
+    @FXML
+    private Button dashboardButton;
+
+    @FXML
+    private Button accountsButton;
 
     private PersistentWalletService walletService;
 
@@ -57,6 +74,12 @@ public class MainController {
             );
 
             walletService = new PersistentWalletService(database);
+
+            accountsPageListController.configure(
+                this::createAccount,
+                this::deleteAccount
+            );
+
             refreshAccounts();
 
         } catch (IOException | SQLException e) {
@@ -201,36 +224,12 @@ public class MainController {
             .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         totalBalanceLabel.setText(formatMoney(total));
-        accountsContainer.getChildren().clear();
 
-        if (accounts.isEmpty()) {
-            Label emptyLabel = new Label("No tienes cuentas");
-            emptyLabel.getStyleClass().add("subtitle");
-            accountsContainer.getChildren().add(emptyLabel);
-            return;
-        }
+        renderAccountSummary(accounts);
 
-        for (Account account : accounts) {
-            Label name = new Label(account.getName());
-            name.getStyleClass().add("account-name");
-            name.setMaxWidth(Double.MAX_VALUE);
-            name.setMinWidth(0);
-
-            HBox.setHgrow(name, Priority.ALWAYS);
-
-            Label balance = new Label(formatMoney(account.getBalance()));
-            balance.getStyleClass().add("account-balance");
-            balance.setMinWidth(Region.USE_PREF_SIZE);
-
-            Button deleteButton = new Button("Eliminar");
-            deleteButton.getStyleClass().add("danger-button");
-            deleteButton.setOnAction(event -> deleteAccount(account));
-
-            HBox row = new HBox(16, name, balance, deleteButton);
-            row.getStyleClass().add("account-row");
-
-            accountsContainer.getChildren().add(row);
-        }
+        accountsPageListController.renderAccounts(
+            accounts, this::formatMoney
+        );
     }
 
     private String formatMoney(BigDecimal amount) {
@@ -347,4 +346,67 @@ public class MainController {
             showError(owner, "La cuenta se eliminó, pero no se pudo actualizar el panel.");
         }
     }
+
+    @FXML
+    private void showDashboard() {
+        switchPage(true);
+    }
+
+    @FXML
+    private void showAccounts() {
+        switchPage(false);
+    }
+
+    private void switchPage(boolean dashboard) {
+        dashboardPage.setVisible(dashboard);
+        dashboardPage.setManaged(dashboard);
+
+        accountsPage.setVisible(!dashboard);
+        accountsPage.setManaged(!dashboard);
+
+        updateNavButton(dashboardButton, dashboard);
+        updateNavButton(accountsButton, !dashboard);
+    }
+
+    private void updateNavButton(Button button, boolean active) {
+        button.getStyleClass().removeAll("nav-active", "nav-button");
+        button.getStyleClass().add(active ? "nav-active" : "nav-button");
+    }
+
+    private void renderAccountSummary(List<Account> accounts) {
+    dashboardAccountsSummary.getChildren().clear();
+
+    if (accounts.isEmpty()) {
+        Label empty = new Label("Todavía no tienes cuentas");
+        empty.getStyleClass().add("subtitle");
+        dashboardAccountsSummary.getChildren().add(empty);
+        return;
+    }
+
+    for (Account account : accounts.stream().limit(3).toList()) {
+        Label name = new Label(account.getName());
+        name.getStyleClass().add("account-name");
+        name.setMaxWidth(Double.MAX_VALUE);
+        name.setMinWidth(0);
+
+        HBox.setHgrow(name, Priority.ALWAYS);
+
+        Label balance = new Label(formatMoney(account.getBalance()));
+        balance.getStyleClass().add("account-balance");
+        balance.setMinWidth(Region.USE_PREF_SIZE);
+
+        HBox row = new HBox(12, name, balance);
+        row.getStyleClass().add("account-summary-row");
+
+        dashboardAccountsSummary.getChildren().add(row);
+    }
+
+    if (accounts.size() > 3) {
+        Label remaining = new Label(
+            "Mostrando 3 de " + accounts.size() + " cuentas"
+        );
+        remaining.getStyleClass().add("subtitle");
+        dashboardAccountsSummary.getChildren().add(remaining);
+    }
+}
 }
