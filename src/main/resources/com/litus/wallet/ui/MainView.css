@@ -38,6 +38,15 @@
     -fx-text-fill: white;
 }
 
+.nav-active:hover {
+    -fx-background-color: #3666f1;
+}
+
+.nav-button:pressed,
+.nav-active:pressed {
+    -fx-background-color: #263449;
+}
+
 /* Área principal */
 .main-scroll {
     -fx-background-color: transparent;
@@ -65,7 +74,7 @@
     -fx-font-size: 14px;
 }
 
-.section-title{
+.section-title {
     -fx-text-fill: white;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
@@ -102,29 +111,14 @@
     -fx-text-fill: #fb7185;
 }
 
-/* Hovers */
-.nav-active:hover {
-    -fx-background-color: #3666f1;
-}
-
-.stat-card:hover {
-    -fx-background-color: #233548;
-}
-
-.panel:hover {
-    -fx-background-color: #263449;
-}
-
-.nav-button:pressed,
-.nav-active:pressed {
-    -fx-background-color: #263449;
-}
-
+/* Botones de acción */
 .action-button {
     -fx-background-color: #4f46e5;
     -fx-text-fill: white;
-    -fx-padding: 12 20;
-    -fx-background-radius: 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-background-radius: 7;
     -fx-cursor: hand;
 }
 
@@ -134,4 +128,131 @@
 
 .action-button:pressed {
     -fx-background-color: #3730a3;
+}
+
+/* Diálogos */
+.wallet-dialog {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-border-width: 1;
+    -fx-padding: 24;
+    -fx-pref-width: 390;
+}
+
+.wallet-dialog > .content {
+    -fx-padding: 0;
+}
+
+.wallet-dialog > .button-bar {
+    -fx-padding: 20 0 0 0;
+}
+
+.wallet-dialog .label {
+    -fx-text-fill: #cbd5e1;
+}
+
+.wallet-dialog .dialog-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+.wallet-dialog .dialog-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #94a3b8;
+}
+
+.wallet-dialog .field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cbd5e1;
+}
+
+/* Campos de texto */
+.wallet-dialog .text-field {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 8;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #64748b;
+    -fx-highlight-fill: #4f46e5;
+    -fx-highlight-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 11 12;
+}
+
+.wallet-dialog .text-field:focused {
+    -fx-border-color: #818cf8;
+}
+
+/* Botones del formulario */
+.wallet-dialog .button {
+    -fx-background-color: #334155;
+    -fx-background-radius: 8;
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 9 16;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.wallet-dialog .button:hover {
+    -fx-background-color: #475569;
+}
+
+.wallet-dialog .button:pressed {
+    -fx-background-color: #0f172a;
+}
+
+.wallet-dialog .button.default {
+    -fx-background-color: #4f46e5;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.wallet-dialog .button.default:hover {
+    -fx-background-color: #6366f1;
+}
+
+.wallet-dialog .button.default:pressed {
+    -fx-background-color: #3730a3;
+}
+
+/* Validación */
+.wallet-dialog .dialog-error {
+    -fx-background-color: #4c202d;
+    -fx-background-radius: 7;
+    -fx-text-fill: #fda4af;
+    -fx-font-size: 12px;
+    -fx-padding: 10 12;
+}
+/* Avisos emergentes */
+.wallet-dialog.wallet-error {
+    -fx-background-color: #111827;
+    -fx-border-color: #be5265;
+    -fx-pref-width: 320;
+    -fx-padding: 22;
+}
+
+.wallet-error .error-title {
+    -fx-text-fill: #fb7185;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.wallet-error .error-message {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 14px;
+}
+
+.wallet-dialog.wallet-error .error-confirm {
+    -fx-background-color: #be123c;
+    -fx-text-fill: white;
+    -fx-padding: 8 18;
+    -fx-background-radius: 7;
+}
+
+.wallet-dialog.wallet-error .error-confirm:hover {
+    -fx-background-color: #e11d48;
 }

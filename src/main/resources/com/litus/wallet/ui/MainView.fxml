@@ -5,6 +5,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -12,6 +13,7 @@
             fx:controller="com.litus.wallet.ui.MainController"
             styleClass="app">
 
+    <!-- Barra lateral -->
     <left>
         <VBox spacing="15" styleClass="sidebar">
             <Label text="Wallet-Litus" styleClass="brand"/>
@@ -22,17 +24,18 @@
             <Button text="Estadísticas" styleClass="nav-button"/>
             <Button text="Presupuestos" styleClass="nav-button"/>
             <Button text="Configuración" styleClass="nav-button"/>
-
         </VBox>
     </left>
 
-
+    <!-- Contenido principal -->
     <center>
         <ScrollPane fitToWidth="true"
                     hbarPolicy="NEVER"
                     styleClass="main-scroll">
 
             <VBox spacing="25" styleClass="content">
+
+                <!-- Encabezado -->
                 <HBox alignment="CENTER_LEFT" spacing="20">
                     <VBox spacing="6">
                         <Label text="Panel Principal" styleClass="heading"/>
@@ -40,12 +43,16 @@
                     </VBox>
                 </HBox>
 
+                <!-- Resumen financiero -->
                 <TilePane hgap="16"
                           vgap="16"
                           prefTileWidth="220">
+
                     <VBox styleClass="stat-card">
                         <Label text="Saldo total" styleClass="subtitle"/>
-                        <Label text="Bs - " styleClass="stat-value"/>
+                        <Label fx:id="totalBalanceLabel"
+                               text="Bs 0.00"
+                               styleClass="stat-value"/>
                     </VBox>
 
                     <VBox styleClass="stat-card">
@@ -55,15 +62,29 @@
 
                     <VBox styleClass="stat-card">
                         <Label text="Gastos del mes" styleClass="subtitle"/>
-                        <Label text="BS -" styleClass="expense"/>
+                        <Label text="Bs -" styleClass="expense"/>
                     </VBox>
+
                 </TilePane>
 
+                <!-- Cuentas -->
                 <VBox spacing="15" styleClass="panel">
-                    <Label text="Mis cuentas" styleClass="section-title"/>
-                    <Label text="No tienes cuentas" styleClass="subtitle"/>
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Mis cuentas" styleClass="section-title"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="+ Nueva cuenta"
+                                styleClass="action-button"
+                                onAction="#createAccount"/>
+                    </HBox>
+
+                    <VBox fx:id="accountsContainer" spacing="10">
+                        <Label text="No tienes cuentas" styleClass="subtitle"/>
+                    </VBox>
                 </VBox>
 
+                <!-- Movimientos recientes -->
                 <VBox spacing="15" styleClass="panel">
                     <Label text="Últimos movimientos" styleClass="section-title"/>
                     <Label text="No existen movimientos" styleClass="subtitle"/>
