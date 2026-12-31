@@ -256,3 +256,50 @@
 .wallet-dialog.wallet-error .error-confirm:hover {
     -fx-background-color: #e11d48;
 }
+
+/* Cuentas */
+.account-row {
+    -fx-background-color: #151e2d;
+    -fx-background-radius: 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 16;
+}
+
+.account-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cbd5e1;
+}
+
+.account-balance {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+/* Eliminación */
+.danger-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7;
+    -fx-text-fill: #fb7185;
+    -fx-font-size: 12px;
+    -fx-padding: 7 12;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #4c202d;
+}
+
+.danger-button:pressed {
+    -fx-background-color: #701d36;
+}
+
+.wallet-dialog .button.danger-confirm {
+    -fx-background-color: #be123c;
+    -fx-text-fill: white;
+}
+
+.wallet-dialog .button.danger-confirm:hover {
+    -fx-background-color: #e11d48;
+}

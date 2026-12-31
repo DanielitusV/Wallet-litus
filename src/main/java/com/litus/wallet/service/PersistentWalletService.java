@@ -93,6 +93,27 @@ public class PersistentWalletService {
         to.deposit(amount);
     }
 
+    public void deleteAccount(String id) throws SQLException {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Identificador inválido");
+        }
+
+        database.inTransaction(connection -> {
+            accounts.findById(connection, id)
+                .orElseThrow(() ->
+                    new IllegalArgumentException("Cuenta no encontrada")
+                );
+
+            transactions.deleteByAccountId(connection, id);
+
+            if (!accounts.delete(connection, id)) {
+                throw new IllegalStateException(
+                    "No se pudo eliminar la cuenta"
+                );
+            }
+        });
+    }
+
     private Account copy(Account account) {
         Objects.requireNonNull(account, "Cuenta obligatoria");
 

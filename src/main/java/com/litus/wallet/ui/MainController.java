@@ -5,7 +5,6 @@ import com.litus.wallet.persistence.Database;
 import com.litus.wallet.service.PersistentWalletService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
@@ -15,6 +14,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.StageStyle;
 import javafx.stage.Window;
+import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -208,12 +211,25 @@ public class MainController {
         }
 
         for (Account account : accounts) {
-            Label label = new Label(
-                account.getName() + " — " + formatMoney(account.getBalance())
-            );
+            Label name = new Label(account.getName());
+            name.getStyleClass().add("account-name");
+            name.setMaxWidth(Double.MAX_VALUE);
+            name.setMinWidth(0);
 
-            label.getStyleClass().add("subtitle");
-            accountsContainer.getChildren().add(label);
+            HBox.setHgrow(name, Priority.ALWAYS);
+
+            Label balance = new Label(formatMoney(account.getBalance()));
+            balance.getStyleClass().add("account-balance");
+            balance.setMinWidth(Region.USE_PREF_SIZE);
+
+            Button deleteButton = new Button("Eliminar");
+            deleteButton.getStyleClass().add("danger-button");
+            deleteButton.setOnAction(event -> deleteAccount(account));
+
+            HBox row = new HBox(16, name, balance, deleteButton);
+            row.getStyleClass().add("account-row");
+
+            accountsContainer.getChildren().add(row);
         }
     }
 
@@ -262,5 +278,73 @@ public class MainController {
             .getStyleClass().add("error-confirm");
 
         dialog.showAndWait();
+    }
+
+    private void deleteAccount(Account account) {
+        Window owner = totalBalanceLabel.getScene().getWindow();
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        styleDialog(dialog, owner);
+
+        Label title = new Label("Eliminar cuenta");
+        title.getStyleClass().add("error-title");
+
+        Label description = new Label(
+            "¿Deseas eliminar la cuenta " + account.getName() + "?"
+        );
+        description.setWrapText(true);
+
+        Label warning = new Label(
+            "Se eliminarán permanentemente su saldo y sus movimientos, "
+            + "incluidas las transferencias asociadas. Los saldos de las "
+            + "otras cuentas no cambiarán."
+        );
+        warning.setWrapText(true);
+        warning.getStyleClass().add("dialog-description");
+
+        ButtonType confirmType = new ButtonType(
+            "Eliminar",
+            ButtonBar.ButtonData.OK_DONE
+        );
+
+        ButtonType cancelType = new ButtonType(
+            "Cancelar",
+            ButtonBar.ButtonData.CANCEL_CLOSE
+        );
+
+        DialogPane pane = dialog.getDialogPane();
+        pane.setContent(new VBox(12, title, description, warning));
+        pane.getButtonTypes().addAll(confirmType, cancelType);
+
+        Button confirm = (Button) pane.lookupButton(confirmType);
+        Button cancel = (Button) pane.lookupButton(cancelType);
+
+        confirm.getStyleClass().add("danger-confirm");
+        confirm.setDefaultButton(false);
+        cancel.setDefaultButton(true);
+
+        dialog.setOnShown(event -> cancel.requestFocus());
+
+        if (dialog.showAndWait().orElse(cancelType) != confirmType) {
+            return;
+        }
+
+        try {
+            walletService.deleteAccount(account.getId());
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            showError(owner,e.getMessage());
+            return;
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al eliminar la cuenta", e);
+            showError(owner, "No se pudo eliminar la cuenta.");
+            return;
+        }
+
+        try {
+            refreshAccounts();
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al actualizar cuentas", e);
+            showError(owner, "La cuenta se eliminó, pero no se pudo actualizar el panel.");
+        }
     }
 }

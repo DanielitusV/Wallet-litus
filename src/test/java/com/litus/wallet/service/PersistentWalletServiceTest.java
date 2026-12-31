@@ -8,6 +8,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PersistentWalletServiceTest {
     @TempDir
@@ -34,5 +35,43 @@ public class PersistentWalletServiceTest {
                 .orElseThrow();
 
         assertEquals(new BigDecimal("520"), recoveredCash.getBalance());
+    }
+
+    @Test
+    public void shouldDeleteAccountWithBalanceAndTransactions() throws Exception {
+        Path path = tempDir.resolve("wallet.db");
+
+        PersistentWalletService service =
+            new PersistentWalletService(new Database(path));
+
+        Account cash = service.createAccount("Efectivo", new BigDecimal("100"));
+        Account bank = service.createAccount("BNB", BigDecimal.ZERO);
+
+        service.transfer(cash, bank, new BigDecimal("25"));
+        service.registerIncome(bank, new BigDecimal("10"));
+
+        service.deleteAccount(cash.getId());
+
+        PersistentWalletService reopened =
+            new PersistentWalletService(new Database(path));
+
+        assertEquals(1, reopened.getAccounts().size());
+        assertEquals(bank.getId(), reopened.getAccounts().getFirst().getId());
+        assertEquals(new BigDecimal("35"),
+            reopened.getAccounts().getFirst().getBalance());
+
+        assertEquals(1, reopened.getTransactions().size());
+    }
+
+    @Test
+    public void shouldRejectDeletionOfNonexistentAccount() throws Exception {
+        PersistentWalletService service = new PersistentWalletService(
+            new Database(tempDir.resolve("wallet.db"))
+        );
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> service.deleteAccount("invalid-id")
+        );
     }
 }

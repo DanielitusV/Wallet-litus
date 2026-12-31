@@ -100,4 +100,17 @@ public class TransactionRepository {
                 new BigDecimal(result.getString(prefix + "_balance"))
         );
     }
+
+    public void deleteByAccountId(Connection connection, String accountId) throws SQLException {
+    String sql = """
+        DELETE FROM transactions
+        WHERE from_account_id = ? OR to_account_id = ?
+        """;
+
+    try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        statement.setString(1, accountId);
+        statement.setString(2, accountId);
+        statement.executeUpdate();
+    }
+}
 }

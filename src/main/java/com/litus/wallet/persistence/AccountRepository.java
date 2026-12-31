@@ -44,21 +44,24 @@ public class AccountRepository {
     }
 
     public Optional<Account> findById(String id) throws SQLException {
+        try (Connection connection = database.connect()) {
+            return findById(connection, id);
+        }
+    }
+
+    public Optional<Account> findById(Connection connection, String id) throws SQLException {
         String sql = "SELECT id, name, balance FROM accounts WHERE id = ?";
 
-        try (Connection connection = database.connect();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, id);
 
             try (ResultSet result = statement.executeQuery()) {
                 if (result.next()) {
-                    Account account = new Account(
+                    return Optional.of(new Account(
                             result.getString("id"),
                             result.getString("name"),
                             new BigDecimal(result.getString("balance"))
-                    );
-
-                    return Optional.of(account);
+                    ));
                 }
             }
         }
@@ -82,5 +85,14 @@ public class AccountRepository {
             }
         }
         return accounts;
+    }
+
+    public boolean delete(Connection connection, String id) throws SQLException {
+        String sql = "DELETE FROM accounts WHERE id = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, id);
+            return statement.executeUpdate() == 1;
+        }
     }
 }
