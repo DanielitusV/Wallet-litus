@@ -135,6 +135,29 @@ public class TransactionRepository {
         }
     }
 
+    public boolean update (Connection connection, Transaction transaction) throws SQLException {
+        String sql = """
+            UPDATE transactions
+            SET amount = ?, category = ?, from_account_id = ?, to_account_id = ?
+            WHERE id = ?
+            """;
+        
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, transaction.getAmount().toPlainString());
+                statement.setString(2, transaction.getCategory());
+
+                statement.setString(3, transaction.getFromAccount() == null 
+                    ? null : transaction.getFromAccount().getId());
+
+                statement.setString(4, transaction.getToAccount() == null
+                    ? null : transaction.getToAccount().getId());
+
+                statement.setString(5, transaction.getId());
+                return statement.executeUpdate() == 1;
+            }
+
+    }
+
     private Transaction readTransaction(ResultSet result) throws SQLException {
         return new Transaction(
             result.getString("id"),

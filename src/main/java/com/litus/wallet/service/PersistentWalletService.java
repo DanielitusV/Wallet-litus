@@ -180,17 +180,22 @@ public class PersistentWalletService {
         }
     }
 
-    private void withdrawForReversal(
-        Connection connection, Account account, BigDecimal amount
-    ) throws SQLException {
+    private void withdrawForReversal(Connection connection, Account account, BigDecimal amount) throws SQLException {
         Account current = requireAccount(connection, account);
 
         if (!current.withdraw(amount)) {
             throw new IllegalArgumentException(
-                "Saldo insuficiente para revertir el movimiento."
+            "Saldo insuficiente para revertir el movimiento."
             );
         }
 
         accounts.save(connection, current);
-}
+    }
+
+    public void editTransaction(String id, BigDecimal amount, String category, String fromId, String toId) throws SQLException {
+        database.inTransaction(connection -> {
+            TransactionEditor editor = new TransactionEditor(accounts, transactions);
+            editor.edit(connection, id, amount, category, fromId, toId);
+        });
+    }
 }
