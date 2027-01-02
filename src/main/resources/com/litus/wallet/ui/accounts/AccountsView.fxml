@@ -2,27 +2,36 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.litus.wallet.ui.accounts.AccountsController"
-      spacing="15"
-      styleClass="panel">
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.litus.wallet.ui.accounts.AccountsController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="main-scroll">
+    <VBox styleClass="page-content">
+        <VBox spacing="6">
+            <Label text="Cuentas" styleClass="heading"/>
+            <Label text="Administra tu dinero" styleClass="subtitle"/>
+        </VBox>
 
-    <!-- Encabezado -->
-    <HBox alignment="CENTER_LEFT" spacing="15">
-        <Label text="Mis cuentas" styleClass="section-title"/>
+        <VBox spacing="15" styleClass="panel">
 
-        <Region HBox.hgrow="ALWAYS"/>
+            <!-- Encabezado -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="Mis cuentas" styleClass="section-title"/>
 
-        <Button text="+ Nueva cuenta"
-                styleClass="action-button"
-                onAction="#createAccount"/>
-    </HBox>
+                <Region HBox.hgrow="ALWAYS"/>
 
-    <!-- Listado -->
-    <VBox fx:id="accountsContainer" spacing="10"/>
+                <Button text="+ Nueva cuenta"
+                        styleClass="action-button"
+                        onAction="#createAccount"/>
+            </HBox>
 
-</VBox>
+            <!-- Listado -->
+            <VBox fx:id="accountsContainer" spacing="10"/>
+
+        </VBox>
+    </VBox>
+</ScrollPane>

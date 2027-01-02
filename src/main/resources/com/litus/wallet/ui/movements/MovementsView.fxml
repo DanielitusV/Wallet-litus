@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.litus.wallet.ui.movements.MovementsController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="main-scroll">
+    <VBox styleClass="page-content">
+        <VBox spacing="6">
+            <Label text="Movimientos" styleClass="heading"/>
+            <Label text="Control de operaciones financieras" styleClass="subtitle"/>
+        </VBox>
+
+        <!-- Operaciones -->
+        <VBox spacing="16">
+            <Label text="Registrar movimiento" styleClass="section-title"/>
+
+            <fx:include fx:id="movementActions" source="MovementActions.fxml"/>
+        </VBox>
+
+        <!-- Historial -->
+        <VBox spacing="15" styleClass="panel">
+            <Label text="Historial de movimientos" styleClass="section-title"/>
+            <VBox fx:id="movementsContainer" spacing="10"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

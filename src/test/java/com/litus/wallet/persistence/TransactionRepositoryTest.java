@@ -8,7 +8,9 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.math.BigDecimal;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TransactionRepositoryTest {
@@ -54,5 +56,23 @@ public class TransactionRepositoryTest {
         assertEquals(cash.getId(), recoveredTransfer.getFromAccount().getId());
         assertEquals(savings.getId(), recoveredTransfer.getToAccount().getId());
         assertEquals(transfer.getCreatedAt(), recoveredTransfer.getCreatedAt());
+    }
+
+    @Test
+    void ordersByInstantThenMostRecentInsert() throws Exception {
+        Database database = new Database(tempDir.resolve("order.db"));
+        database.initialize();
+        Account cash = new Account("Efectivo", BigDecimal.ZERO);
+        new AccountRepository(database).save(cash);
+        TransactionRepository repository = new TransactionRepository(database);
+        Instant second = Instant.parse("2027-01-01T12:00:00Z");
+        int id = 0;
+        for (int nanos : new int[]{1_000_000, 0, 1_000_001, 1_000_001}) {
+            repository.save(new Transaction(String.valueOf(++id), second.plusNanos(nanos),
+                TransactionType.INCOME, BigDecimal.ONE, null, null, cash));
+        }
+
+        assertEquals(List.of("4", "3", "1", "2"),
+            repository.findAll().stream().map(Transaction::getId).toList());
     }
 }

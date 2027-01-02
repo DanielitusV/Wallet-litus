@@ -1,0 +1,23 @@
+.account-balance {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wallet-bright;
+}
+
+/* Eliminación */
+.danger-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7;
+    -fx-text-fill: -wallet-expense;
+    -fx-font-size: 12px;
+    -fx-padding: 7 12;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: -wallet-danger-soft;
+}
+
+.danger-button:pressed {
+    -fx-background-color: -wallet-danger-pressed;
+}

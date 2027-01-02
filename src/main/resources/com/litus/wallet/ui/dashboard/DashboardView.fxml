@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.litus.wallet.ui.dashboard.DashboardController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="main-scroll">
+    <VBox styleClass="page-content">
+        <!-- Encabezado -->
+        <VBox spacing="6">
+            <Label text="Panel Principal" styleClass="heading"/>
+            <Label text="Mis finanzas" styleClass="subtitle"/>
+        </VBox>
+
+        <!-- Resumen financiero -->
+        <TilePane hgap="16"
+                  vgap="16"
+                  prefTileWidth="220">
+
+            <VBox styleClass="stat-card">
+                <Label text="Saldo total" styleClass="subtitle"/>
+                <Label fx:id="totalBalanceLabel"
+                       text="Bs 0.00"
+                       styleClass="stat-value"/>
+            </VBox>
+
+            <VBox styleClass="stat-card">
+                <Label text="Ingresos del mes" styleClass="subtitle"/>
+                <Label fx:id="monthlyIncomeLabel" styleClass="income"/>
+            </VBox>
+
+            <VBox styleClass="stat-card">
+                <Label text="Gastos del mes" styleClass="subtitle"/>
+                <Label fx:id="monthlyExpensesLabel" styleClass="expense"/>
+            </VBox>
+
+        </TilePane>
+
+        <fx:include fx:id="movementActions" source="../movements/MovementActions.fxml"/>
+
+        <!-- Resumen de cuentas -->
+        <VBox spacing="12" styleClass="panel">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="Resumen de cuentas"
+                       styleClass="section-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Ver todas"
+                        styleClass="secondary-button"
+                        onAction="#showAccounts"/>
+            </HBox>
+
+            <VBox fx:id="dashboardAccountsSummary" spacing="8"/>
+        </VBox>
+
+        <!-- Movimientos recientes -->
+        <VBox spacing="15" styleClass="panel">
+            <Label text="Últimos movimientos"
+                   styleClass="section-title"/>
+
+            <VBox fx:id="recentMovements" spacing="10"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

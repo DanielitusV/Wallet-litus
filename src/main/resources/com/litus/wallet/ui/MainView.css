@@ -1,17 +1,23 @@
+@import "common/Theme.css";
+@import "common/Components.css";
+@import "dashboard/Dashboard.css";
+@import "accounts/Accounts.css";
+@import "movements/Movements.css";
+
 /* Aplicación */
 .app {
-    -fx-background-color: #101827;
+    -fx-background-color: -wallet-background;
 }
 
 /* Barra lateral */
 .sidebar {
-    -fx-background-color: #0b1220;
+    -fx-background-color: -wallet-sidebar;
     -fx-padding: 30 20;
     -fx-pref-width: 200;
 }
 
 .brand {
-    -fx-text-fill: white;
+    -fx-text-fill: -wallet-white;
     -fx-font-size: 22px;
     -fx-font-weight: bold;
     -fx-padding: 0 0 30 0;
@@ -21,7 +27,7 @@
 .nav-button,
 .nav-active {
     -fx-background-color: transparent;
-    -fx-text-fill: #94a3b8;
+    -fx-text-fill: -wallet-muted;
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 14 18;
     -fx-background-radius: 10;
@@ -29,312 +35,20 @@
 }
 
 .nav-button:hover {
-    -fx-background-color: #1e293b;
-    -fx-text-fill: white;
+    -fx-background-color: -wallet-panel;
+    -fx-text-fill: -wallet-white;
 }
 
 .nav-active {
-    -fx-background-color: #4f46e5;
-    -fx-text-fill: white;
+    -fx-background-color: -wallet-primary;
+    -fx-text-fill: -wallet-white;
 }
 
 .nav-active:hover {
-    -fx-background-color: #3666f1;
+    -fx-background-color: -wallet-nav-hover;
 }
 
 .nav-button:pressed,
 .nav-active:pressed {
-    -fx-background-color: #263449;
-}
-
-/* Área principal */
-.main-scroll {
-    -fx-background-color: transparent;
-    -fx-background: #101827;
-    -fx-border-color: transparent;
-}
-
-.main-scroll > .viewport {
-    -fx-background-color: #101827;
-}
-
-.content {
-    -fx-padding: 35;
-    -fx-spacing: 25;
-}
-
-.heading {
-    -fx-text-fill: white;
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
-}
-
-.subtitle {
-    -fx-text-fill: #94a3b8;
-    -fx-font-size: 14px;
-}
-
-.section-title {
-    -fx-text-fill: white;
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-}
-
-/* Tarjetas y paneles */
-.stat-card,
-.panel {
-    -fx-background-color: #1e293b;
-    -fx-background-radius: 16;
-    -fx-padding: 24;
-}
-
-.stat-card {
-    -fx-spacing: 12;
-}
-
-.stat-value,
-.income,
-.expense {
-    -fx-font-size: 26px;
-    -fx-font-weight: bold;
-}
-
-.stat-value {
-    -fx-text-fill: white;
-}
-
-.income {
-    -fx-text-fill: #34d399;
-}
-
-.expense {
-    -fx-text-fill: #fb7185;
-}
-
-/* Botones de acción */
-.action-button {
-    -fx-background-color: #4f46e5;
-    -fx-text-fill: white;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-padding: 8 14;
-    -fx-background-radius: 7;
-    -fx-cursor: hand;
-}
-
-.action-button:hover {
-    -fx-background-color: #6366f1;
-}
-
-.action-button:pressed {
-    -fx-background-color: #3730a3;
-}
-
-/* Diálogos */
-.wallet-dialog {
-    -fx-background-color: #1e293b;
-    -fx-border-color: #475569;
-    -fx-border-width: 1;
-    -fx-padding: 24;
-    -fx-pref-width: 390;
-}
-
-.wallet-dialog > .content {
-    -fx-padding: 0;
-}
-
-.wallet-dialog > .button-bar {
-    -fx-padding: 20 0 0 0;
-}
-
-.wallet-dialog .label {
-    -fx-text-fill: #cbd5e1;
-}
-
-.wallet-dialog .dialog-title {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f8fafc;
-}
-
-.wallet-dialog .dialog-description {
-    -fx-font-size: 13px;
-    -fx-text-fill: #94a3b8;
-}
-
-.wallet-dialog .field-label {
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #cbd5e1;
-}
-
-/* Campos de texto */
-.wallet-dialog .text-field {
-    -fx-background-color: #0f172a;
-    -fx-background-radius: 8;
-    -fx-border-color: #334155;
-    -fx-border-radius: 8;
-    -fx-border-width: 1;
-    -fx-text-fill: #f8fafc;
-    -fx-prompt-text-fill: #64748b;
-    -fx-highlight-fill: #4f46e5;
-    -fx-highlight-text-fill: white;
-    -fx-font-size: 14px;
-    -fx-padding: 11 12;
-}
-
-.wallet-dialog .text-field:focused {
-    -fx-border-color: #818cf8;
-}
-
-/* Botones del formulario */
-.wallet-dialog .button {
-    -fx-background-color: #334155;
-    -fx-background-radius: 8;
-    -fx-text-fill: #e2e8f0;
-    -fx-padding: 9 16;
-    -fx-font-size: 13px;
-    -fx-cursor: hand;
-}
-
-.wallet-dialog .button:hover {
-    -fx-background-color: #475569;
-}
-
-.wallet-dialog .button:pressed {
-    -fx-background-color: #0f172a;
-}
-
-.wallet-dialog .button.default {
-    -fx-background-color: #4f46e5;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-}
-
-.wallet-dialog .button.default:hover {
-    -fx-background-color: #6366f1;
-}
-
-.wallet-dialog .button.default:pressed {
-    -fx-background-color: #3730a3;
-}
-
-/* Validación */
-.wallet-dialog .dialog-error {
-    -fx-background-color: #4c202d;
-    -fx-background-radius: 7;
-    -fx-text-fill: #fda4af;
-    -fx-font-size: 12px;
-    -fx-padding: 10 12;
-}
-/* Avisos emergentes */
-.wallet-dialog.wallet-error {
-    -fx-background-color: #111827;
-    -fx-border-color: #be5265;
-    -fx-pref-width: 320;
-    -fx-padding: 22;
-}
-
-.wallet-error .error-title {
-    -fx-text-fill: #fb7185;
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-}
-
-.wallet-error .error-message {
-    -fx-text-fill: #e2e8f0;
-    -fx-font-size: 14px;
-}
-
-.wallet-dialog.wallet-error .error-confirm {
-    -fx-background-color: #be123c;
-    -fx-text-fill: white;
-    -fx-padding: 8 18;
-    -fx-background-radius: 7;
-}
-
-.wallet-dialog.wallet-error .error-confirm:hover {
-    -fx-background-color: #e11d48;
-}
-
-/* Cuentas */
-.account-row {
-    -fx-background-color: #151e2d;
-    -fx-background-radius: 10;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 14 16;
-}
-
-.account-name {
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #cbd5e1;
-}
-
-.account-balance {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #f8fafc;
-}
-
-/* Eliminación */
-.danger-button {
-    -fx-background-color: transparent;
-    -fx-background-radius: 7;
-    -fx-text-fill: #fb7185;
-    -fx-font-size: 12px;
-    -fx-padding: 7 12;
-    -fx-cursor: hand;
-}
-
-.danger-button:hover {
-    -fx-background-color: #4c202d;
-}
-
-.danger-button:pressed {
-    -fx-background-color: #701d36;
-}
-
-.wallet-dialog .button.danger-confirm {
-    -fx-background-color: #be123c;
-    -fx-text-fill: white;
-}
-
-.wallet-dialog .button.danger-confirm:hover {
-    -fx-background-color: #e11d48;
-}
-
-/* Resumen de cuentas */
-.account-summary-row {
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 8 12;
-    -fx-background-color: #182233;
-    -fx-background-radius: 7;
-}
-
-.account-summary-row .account-name {
-    -fx-font-size: 14px;
-    -fx-font-weight: normal;
-}
-
-.account-summary-row .account-balance {
-    -fx-font-size: 17px;
-}
-
-.secondary-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #a5b4fc;
-    -fx-background-radius: 6;
-    -fx-font-size: 12px;
-    -fx-padding: 7 12;
-    -fx-cursor: hand;
-}
-
-.secondary-button:hover {
-    -fx-background-color: #334155;
-    -fx-text-fill: white;
-}
-
-.secondary-button:pressed {
-    -fx-background-color: #0f172a;
+    -fx-background-color: -wallet-nav-pressed;
 }

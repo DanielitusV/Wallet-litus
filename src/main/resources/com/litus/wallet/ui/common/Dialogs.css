@@ -1,0 +1,143 @@
+@import "Theme.css";
+
+/* Diálogos */
+.wallet-dialog {
+    -fx-background-color: -wallet-panel;
+    -fx-border-color: -wallet-border;
+    -fx-border-width: 1;
+    -fx-padding: 24;
+    -fx-pref-width: 390;
+}
+
+.wallet-dialog > .content {
+    -fx-padding: 0;
+}
+
+.wallet-dialog > .button-bar {
+    -fx-padding: 20 0 0 0;
+}
+
+.wallet-dialog .label {
+    -fx-text-fill: -wallet-text;
+}
+
+.wallet-dialog .dialog-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wallet-bright;
+}
+
+.wallet-dialog .dialog-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: -wallet-muted;
+}
+
+.wallet-dialog .field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wallet-text;
+}
+
+/* Campos de texto */
+.wallet-dialog .combo-box,
+.wallet-dialog .text-field {
+    -fx-background-color: -wallet-input;
+    -fx-background-radius: 8;
+    -fx-border-color: -wallet-secondary;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: -wallet-bright;
+    -fx-prompt-text-fill: -wallet-placeholder;
+    -fx-highlight-fill: -wallet-primary;
+    -fx-highlight-text-fill: -wallet-white;
+    -fx-font-size: 14px;
+    -fx-padding: 11 12;
+}
+
+.wallet-dialog .combo-box:focused,
+.wallet-dialog .text-field:focused {
+    -fx-border-color: -wallet-focus;
+}
+
+/* Botones del formulario */
+.wallet-dialog .button {
+    -fx-background-color: -wallet-secondary;
+    -fx-background-radius: 8;
+    -fx-text-fill: -wallet-light;
+    -fx-padding: 9 16;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.wallet-dialog .button:hover {
+    -fx-background-color: -wallet-border;
+}
+
+.wallet-dialog .button:pressed {
+    -fx-background-color: -wallet-input;
+}
+
+.wallet-dialog .button:default {
+    -fx-background-color: -wallet-primary;
+    -fx-text-fill: -wallet-white;
+    -fx-font-weight: bold;
+}
+
+.wallet-dialog .button:default:hover {
+    -fx-background-color: -wallet-primary-hover;
+}
+
+.wallet-dialog .button:default:pressed {
+    -fx-background-color: -wallet-primary-pressed;
+}
+
+/* Avisos emergentes */
+.wallet-dialog.wallet-error {
+    -fx-background-color: -wallet-alert;
+    -fx-border-color: -wallet-alert-border;
+    -fx-pref-width: 320;
+    -fx-padding: 22;
+}
+
+.wallet-dialog .error-title {
+    -fx-text-fill: -wallet-expense;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.wallet-dialog .error-message {
+    -fx-text-fill: -wallet-light;
+    -fx-font-size: 14px;
+}
+
+.wallet-dialog .button.danger-confirm,
+.wallet-dialog.wallet-error .error-confirm {
+    -fx-background-color: -wallet-danger;
+    -fx-text-fill: -wallet-white;
+    -fx-padding: 8 18;
+    -fx-background-radius: 7;
+}
+
+.wallet-dialog .button.danger-confirm:hover,
+.wallet-dialog.wallet-error .error-confirm:hover {
+    -fx-background-color: -wallet-danger-hover;
+}
+
+.wallet-dialog .combo-box {
+    -fx-padding: 4;
+}
+
+.wallet-dialog .combo-box .list-cell,
+.wallet-dialog .combo-box-popup .list-view {
+    -fx-background-color: -wallet-input;
+    -fx-text-fill: -wallet-bright;
+}
+
+.wallet-dialog .combo-box-popup .list-cell:hover,
+.wallet-dialog .combo-box-popup .list-cell:selected {
+    -fx-background-color: -wallet-secondary;
+}
+
+.wallet-dialog .combo-box .arrow {
+    -fx-background-color: -wallet-muted;
+}

@@ -1,0 +1,41 @@
+.income-button {
+    -fx-background-color: -wallet-income;
+    -fx-text-fill: -wallet-input;
+}
+
+.expense-button {
+    -fx-background-color: -wallet-expense;
+    -fx-text-fill: -wallet-input;
+}
+
+.income-button:hover {
+    -fx-background-color: derive(-wallet-income, 15%);
+}
+
+.expense-button:hover {
+    -fx-background-color: derive(-wallet-expense, 15%);
+}
+
+.movement-date {
+    -fx-text-fill: -wallet-muted;
+    -fx-font-size: 12px;
+}
+
+.movement-income,
+.movement-expense,
+.movement-transfer {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.movement-income {
+    -fx-text-fill: -wallet-income;
+}
+
+.movement-expense {
+    -fx-text-fill: -wallet-expense;
+}
+
+.movement-transfer {
+    -fx-text-fill: -wallet-link;
+}

@@ -1,0 +1,39 @@
+.stat-card {
+    -fx-spacing: 12;
+}
+
+.stat-value,
+.income,
+.expense {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: -wallet-white;
+}
+
+.income {
+    -fx-text-fill: -wallet-income;
+}
+
+.expense {
+    -fx-text-fill: -wallet-expense;
+}
+
+/* Resumen de cuentas */
+.account-summary-row {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 12;
+    -fx-background-color: -wallet-summary;
+    -fx-background-radius: 7;
+}
+
+.account-summary-row .account-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+}
+
+.account-summary-row .account-balance {
+    -fx-font-size: 17px;
+}

@@ -26,7 +26,6 @@ public class TransactionRepository {
         }
     }
 
-
     public void save(Connection connection, Transaction transaction) throws SQLException {
         String sql = """
                 INSERT INTO transactions
@@ -60,7 +59,7 @@ public class TransactionRepository {
                 FROM transactions t
                 LEFT JOIN accounts a ON t.from_account_id = a.id
                 LEFT JOIN accounts b ON t.to_account_id = b.id
-                ORDER BY t.created_at DESC
+                ORDER BY rtrim(t.created_at, 'Z') DESC, t.rowid DESC
                 """;
         List<Transaction> transactions = new ArrayList<>();
 
@@ -102,15 +101,15 @@ public class TransactionRepository {
     }
 
     public void deleteByAccountId(Connection connection, String accountId) throws SQLException {
-    String sql = """
-        DELETE FROM transactions
-        WHERE from_account_id = ? OR to_account_id = ?
-        """;
+        String sql = """
+            DELETE FROM transactions
+            WHERE from_account_id = ? OR to_account_id = ?
+            """;
 
-    try (PreparedStatement statement = connection.prepareStatement(sql)) {
-        statement.setString(1, accountId);
-        statement.setString(2, accountId);
-        statement.executeUpdate();
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, accountId);
+            statement.setString(2, accountId);
+            statement.executeUpdate();
+        }
     }
-}
 }

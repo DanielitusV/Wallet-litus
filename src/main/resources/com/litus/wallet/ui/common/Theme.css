@@ -1,0 +1,31 @@
+.root, .app, .wallet-dialog {
+    -wallet-white: white;
+    -wallet-background: #101827;
+    -wallet-sidebar: #0b1220;
+    -wallet-muted: #94a3b8;
+    -wallet-panel: #1e293b;
+    -wallet-primary: #4f46e5;
+    -wallet-nav-hover: #3666f1;
+    -wallet-nav-pressed: #263449;
+    -wallet-income: #34d399;
+    -wallet-expense: #fb7185;
+    -wallet-primary-hover: #6366f1;
+    -wallet-primary-pressed: #3730a3;
+    -wallet-border: #475569;
+    -wallet-text: #cbd5e1;
+    -wallet-bright: #f8fafc;
+    -wallet-input: #0f172a;
+    -wallet-secondary: #334155;
+    -wallet-placeholder: #64748b;
+    -wallet-focus: #818cf8;
+    -wallet-light: #e2e8f0;
+    -wallet-danger-soft: #4c202d;
+    -wallet-alert: #111827;
+    -wallet-alert-border: #be5265;
+    -wallet-danger: #be123c;
+    -wallet-danger-hover: #e11d48;
+    -wallet-row: #151e2d;
+    -wallet-danger-pressed: #701d36;
+    -wallet-summary: #182233;
+    -wallet-link: #a5b4fc;
+}

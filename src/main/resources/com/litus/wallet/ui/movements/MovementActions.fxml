@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+
+<HBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.litus.wallet.ui.movements.MovementDialogs"
+      fx:id="actions" spacing="12">
+    <Button text="+ Ingreso"
+            styleClass="income-button"
+            onAction="#registerIncome"/>
+
+    <Button text="- Gasto"
+            styleClass="expense-button"
+            onAction="#registerExpense"/>
+
+    <Button text="Transferencia"
+            styleClass="action-button"
+            onAction="#registerTransfer"/>
+</HBox>

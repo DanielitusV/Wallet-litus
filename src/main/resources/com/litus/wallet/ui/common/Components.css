@@ -1,0 +1,94 @@
+/* Área principal */
+.main-scroll {
+    -fx-background-color: transparent;
+    -fx-background: -wallet-background;
+    -fx-border-color: transparent;
+}
+
+.main-scroll > .viewport {
+    -fx-background-color: -wallet-background;
+}
+
+.page-content {
+    -fx-padding: 35;
+    -fx-spacing: 25;
+}
+
+.heading {
+    -fx-text-fill: -wallet-white;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.subtitle {
+    -fx-text-fill: -wallet-muted;
+    -fx-font-size: 14px;
+}
+
+.section-title {
+    -fx-text-fill: -wallet-white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Tarjetas y paneles */
+.stat-card,
+.panel {
+    -fx-background-color: -wallet-panel;
+    -fx-background-radius: 16;
+    -fx-padding: 24;
+}
+
+/* Botones de acción */
+.income-button,
+.expense-button,
+.action-button {
+    -fx-background-color: -wallet-primary;
+    -fx-text-fill: -wallet-white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color: -wallet-primary-hover;
+}
+
+.action-button:pressed {
+    -fx-background-color: -wallet-primary-pressed;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -wallet-link;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+    -fx-padding: 7 12;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: -wallet-secondary;
+    -fx-text-fill: -wallet-white;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: -wallet-input;
+}
+
+.movement-row,
+.account-row {
+    -fx-background-color: -wallet-row;
+    -fx-background-radius: 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 16;
+}
+
+.movement-title,
+.account-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wallet-text;
+}
