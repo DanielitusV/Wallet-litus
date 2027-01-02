@@ -74,4 +74,50 @@ public class PersistentWalletServiceTest {
             () -> service.deleteAccount("invalid-id")
         );
     }
+
+    @Test
+    public void shouldRenameAccount() throws Exception {
+        Path path = tempDir.resolve("wallet.db");
+        PersistentWalletService service = new PersistentWalletService(new Database(path));
+
+        Account account = service.createAccount("Efectivo", BigDecimal.TEN);
+        service.registerIncome(account, BigDecimal.TEN);
+
+        service.renameAccount(account.getId(), "Billerera");
+        PersistentWalletService reopened = new PersistentWalletService(new Database(path));
+
+        Account recovered = reopened.getAccounts().getFirst();
+
+        assertEquals(account.getId(), recovered.getId());
+        assertEquals("Billerera", recovered.getName());
+        assertEquals(new BigDecimal("20"), recovered.getBalance());
+        assertEquals(1, reopened.getTransactions().size());
+    }
+
+    @Test
+    public void shouldRejectBlankAccountName() throws Exception {
+        PersistentWalletService service = new PersistentWalletService(
+            new Database(tempDir.resolve("wallet.db"))
+        );
+
+        Account account = service.createAccount("Efectivo", BigDecimal.ZERO);
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> service.renameAccount(account.getId(), " ")
+        );
+
+        assertEquals("Efectivo", service.getAccounts().getFirst().getName());
+    }
+
+    @Test
+    public void shouldRejectRenameOfNonexistentAccount() throws Exception {
+        PersistentWalletService service = new PersistentWalletService(
+            new Database(tempDir.resolve("wallet.db"))
+        );
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> service.renameAccount("invalid-id", "BNB")
+        );
+    }
 }

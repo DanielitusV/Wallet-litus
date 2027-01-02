@@ -77,6 +77,7 @@ public class MainController {
 
             accountsPageListController.configure(
                 this::createAccount,
+                this::editAccount,
                 this::deleteAccount
             );
 
@@ -374,39 +375,116 @@ public class MainController {
     }
 
     private void renderAccountSummary(List<Account> accounts) {
-    dashboardAccountsSummary.getChildren().clear();
+        dashboardAccountsSummary.getChildren().clear();
 
-    if (accounts.isEmpty()) {
-        Label empty = new Label("Todavía no tienes cuentas");
-        empty.getStyleClass().add("subtitle");
-        dashboardAccountsSummary.getChildren().add(empty);
-        return;
+        if (accounts.isEmpty()) {
+            Label empty = new Label("Todavía no tienes cuentas");
+            empty.getStyleClass().add("subtitle");
+            dashboardAccountsSummary.getChildren().add(empty);
+            return;
+        }
+
+        for (Account account : accounts.stream().limit(3).toList()) {
+            Label name = new Label(account.getName());
+            name.getStyleClass().add("account-name");
+            name.setMaxWidth(Double.MAX_VALUE);
+            name.setMinWidth(0);
+
+            HBox.setHgrow(name, Priority.ALWAYS);
+
+            Label balance = new Label(formatMoney(account.getBalance()));
+            balance.getStyleClass().add("account-balance");
+            balance.setMinWidth(Region.USE_PREF_SIZE);
+
+            HBox row = new HBox(12, name, balance);
+            row.getStyleClass().add("account-summary-row");
+
+            dashboardAccountsSummary.getChildren().add(row);
+        }
+
+        if (accounts.size() > 3) {
+            Label remaining = new Label(
+                "Mostrando 3 de " + accounts.size() + " cuentas"
+            );
+            remaining.getStyleClass().add("subtitle");
+            dashboardAccountsSummary.getChildren().add(remaining);
+        }
     }
 
-    for (Account account : accounts.stream().limit(3).toList()) {
-        Label name = new Label(account.getName());
-        name.getStyleClass().add("account-name");
-        name.setMaxWidth(Double.MAX_VALUE);
-        name.setMinWidth(0);
+    private void editAccount(Account account) {
+        Window owner = accountsPage.getScene().getWindow();
 
-        HBox.setHgrow(name, Priority.ALWAYS);
+        Dialog<ButtonType> dialog = new Dialog<>();
+        styleDialog(dialog, owner);
 
-        Label balance = new Label(formatMoney(account.getBalance()));
-        balance.getStyleClass().add("account-balance");
-        balance.setMinWidth(Region.USE_PREF_SIZE);
+        Label title = new Label("Editar cuenta");
+        title.getStyleClass().add("dialog-title");
 
-        HBox row = new HBox(12, name, balance);
-        row.getStyleClass().add("account-summary-row");
-
-        dashboardAccountsSummary.getChildren().add(row);
-    }
-
-    if (accounts.size() > 3) {
-        Label remaining = new Label(
-            "Mostrando 3 de " + accounts.size() + " cuentas"
+        Label description = new Label(
+            "Modifica el nombre de tu cuenta."
         );
-        remaining.getStyleClass().add("subtitle");
-        dashboardAccountsSummary.getChildren().add(remaining);
+        description.getStyleClass().add("dialog-description");
+
+        Label nameLabel = new Label("Nombre de la cuenta");
+        nameLabel.getStyleClass().add("field-label");
+
+        TextField nameField = new TextField(account.getName());
+
+        VBox form = new VBox(
+            18,
+            new VBox(6, title, description),
+            new VBox(7, nameLabel, nameField)
+        );
+
+        ButtonType saveType = new ButtonType(
+            "Guardar cambios",
+            ButtonBar.ButtonData.OK_DONE
+        );
+
+        ButtonType cancelType = new ButtonType(
+            "Cancelar",
+            ButtonBar.ButtonData.CANCEL_CLOSE
+        );
+
+        DialogPane pane = dialog.getDialogPane();
+        pane.setContent(form);
+        pane.getButtonTypes().addAll(saveType, cancelType);
+
+        pane.lookupButton(saveType)
+            .addEventFilter(ActionEvent.ACTION, event -> {
+                Window dialogOwner = pane.getScene().getWindow();
+
+                try {
+                    walletService.renameAccount(
+                        account.getId(),
+                        nameField.getText()
+                    );
+                } catch (IllegalArgumentException e) {
+                    event.consume();
+                    showError(dialogOwner, e.getMessage());
+                    nameField.requestFocus();
+                } catch (SQLException e) {
+                    event.consume();
+                    LOGGER.log(Level.SEVERE, "Error al editar cuenta", e);
+                    showError(dialogOwner, "No se pudo editar la cuenta.");
+                }
+            });
+
+        dialog.setOnShown(event -> {
+            nameField.requestFocus();
+            nameField.selectAll();
+        });
+
+        if (dialog.showAndWait().orElse(cancelType) != saveType) {
+            return;
+        }
+
+        try {
+            refreshAccounts();
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al actualizar cuentas", e);
+            showError(owner, "La cuenta se editó, pero no se pudo actualizar el panel.");
+        }
     }
-}
+
 }

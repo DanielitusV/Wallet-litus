@@ -95,4 +95,17 @@ public class AccountRepository {
             return statement.executeUpdate() == 1;
         }
     }
+
+    public boolean updateName(String id, String name) throws SQLException {
+        String sql = "UPDATE accounts SET name = ? WHERE id = ?";
+
+        try (Connection connection = database.connect();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, name);
+            statement.setString(2, id);
+
+            return statement.executeUpdate() == 1;
+        }
+        
+    }
 }

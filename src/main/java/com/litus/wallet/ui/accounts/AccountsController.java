@@ -20,9 +20,11 @@ public class AccountsController {
 
     private Runnable onCreate;
     private Consumer<Account> onDelete;
+    private Consumer<Account> onEdit;
 
-    public void configure(Runnable onCreate, Consumer<Account> onDelete) {
+    public void configure(Runnable onCreate, Consumer<Account> onDelete, Consumer<Account> onEdit) {
         this.onCreate = onCreate;
+        this.onEdit = onEdit;
         this.onDelete = onDelete;
     }
 
@@ -54,11 +56,15 @@ public class AccountsController {
             balance.getStyleClass().add("account-balance");
             balance.setMinWidth(Region.USE_PREF_SIZE);
 
+            Button editButton = new Button("Editar");
+            editButton.getStyleClass().add("secondary-button");
+            editButton.setOnAction(event -> onEdit.accept(account));
+
             Button deleteButton = new Button("Eliminar");
             deleteButton.getStyleClass().add("danger-button");
             deleteButton.setOnAction(event -> onDelete.accept(account));
 
-            HBox row = new HBox(16, name, balance, deleteButton);
+            HBox row = new HBox(16, name, balance, editButton, deleteButton);
             row.getStyleClass().add("account-row");
 
             accountsContainer.getChildren().add(row);

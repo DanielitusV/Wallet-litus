@@ -123,4 +123,18 @@ public class PersistentWalletService {
                 account.getBalance()
         );
     }
+
+    public void renameAccount(String id, String name) throws SQLException {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Identificador inválido");
+        }
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Nombre inválido");
+        }
+
+        if (!accounts.updateName(id, name.strip())) {
+            throw new IllegalArgumentException("Cuenta no encontrada");
+        }
+    }
 }
