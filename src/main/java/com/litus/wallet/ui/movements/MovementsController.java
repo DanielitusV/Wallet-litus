@@ -8,9 +8,11 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Button;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.function.Consumer;
 import java.util.List;
 
 public class MovementsController {
@@ -26,11 +28,21 @@ public class MovementsController {
     }
 
     public void renderMovements(List<Transaction> transactions) {
-        renderRows(movementsContainer, transactions);
+        renderRows(movementsContainer, transactions, transaction ->
+            movementActionsController.delete(
+                movementsContainer.getScene().getWindow(),
+                transaction
+            )
+        );
     }
 
     public static void renderRows(VBox container, List<Transaction> transactions) {
+        renderRows(container, transactions, null);
+    }
+
+    private static void renderRows(VBox container, List<Transaction> transactions, Consumer<Transaction> onDelete) {
         container.getChildren().clear();
+        
 
         if (transactions.isEmpty()) {
             Label empty = new Label("No existen movimientos");
@@ -93,6 +105,13 @@ public class MovementsController {
 
             HBox row = new HBox(16, information, amount);
             row.getStyleClass().add("movement-row");
+
+            if (onDelete != null) {
+                Button deleteButton = new Button("Eliminar");
+                deleteButton.getStyleClass().add("danger-button");
+                deleteButton.setOnAction(event -> onDelete.accept(transaction));
+                row.getChildren().add(deleteButton);
+            }
 
             container.getChildren().add(row);
         }

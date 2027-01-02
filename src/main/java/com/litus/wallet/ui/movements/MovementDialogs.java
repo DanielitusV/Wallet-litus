@@ -5,6 +5,8 @@ import com.litus.wallet.model.TransactionType;
 import com.litus.wallet.service.PersistentWalletService;
 import com.litus.wallet.ui.common.DialogManager;
 import com.litus.wallet.ui.common.MoneyFormatter;
+import com.litus.wallet.model.Transaction;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
@@ -98,6 +100,32 @@ public final class MovementDialogs {
         })) {
             refresh.run();
         }
+    }
+
+    public void delete(Window owner, Transaction transaction) {
+        boolean confirmed = DialogManager.confirmDeletion(owner,
+            "Eliminar movimiento",
+            "¿Deseas eliminar el movimiento de "
+                + MoneyFormatter.format(transaction.getAmount()) + "?",
+            "Se revertirá su efecto sobre los saldos. "
+                + "Esta acción no se puede deshacer." 
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            service.deleteTransaction(transaction.getId());
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            DialogManager.showError(owner, e.getMessage());
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al eliminar movimiento", e);
+            DialogManager.showError(owner, "No se pudo eliminar el movimiento.");
+            return;
+        }
+
+        refresh.run();
     }
 
     private static ComboBox<Account> selector(List<Account> accounts, int index) {

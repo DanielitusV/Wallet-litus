@@ -12,6 +12,7 @@ import java.sql.SQLException;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class TransactionRepository {
     private final Database database;
@@ -67,19 +68,8 @@ public class TransactionRepository {
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet result = statement.executeQuery()) {
 
-            while (result.next()) {
-                Account from = readAccount(result, "from");
-                Account to = readAccount(result, "to");
-
-                transactions.add(new Transaction(
-                        result.getString("id"),
-                        Instant.parse(result.getString("created_at")),
-                        TransactionType.valueOf(result.getString("type")),
-                        new BigDecimal(result.getString("amount")),
-                        result.getString("category"),
-                        from,
-                        to
-                ));
+            while(result.next()) {
+                transactions.add(readTransaction(result));
             }
         }
 
@@ -111,5 +101,49 @@ public class TransactionRepository {
             statement.setString(2, accountId);
             statement.executeUpdate();
         }
+    }
+
+    public Optional<Transaction> findById(Connection connection, String id) throws SQLException{
+        String sql = """
+            SELECT t.*,
+                    a.name AS from_name, a.balance AS from_balance,
+                    b.name AS to_name, b.balance AS to_balance
+            FROM transactions t
+            LEFT JOIN accounts a ON t.from_account_id = a.id
+            LEFT JOIN accounts b ON t.to_account_id = b.id
+            WHERE t.id = ?
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, id);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return Optional.of(readTransaction(result));
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    public boolean delete(Connection connection, String id) throws SQLException {
+        String sql = "DELETE FROM transactions WHERE id = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, id);
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+    private Transaction readTransaction(ResultSet result) throws SQLException {
+        return new Transaction(
+            result.getString("id"),
+            Instant.parse(result.getString("created_at")),
+            TransactionType.valueOf(result.getString("type")),
+            new BigDecimal(result.getString("amount")),
+            result.getString("category"),
+            readAccount(result, "from"),
+            readAccount(result, "to")
+        );
     }
 }

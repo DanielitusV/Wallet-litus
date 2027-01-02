@@ -125,4 +125,72 @@ public class PersistentWalletService {
             throw new IllegalArgumentException("Cuenta no encontrada");
         }
     }
+
+    public void deleteTransaction(String id) throws SQLException {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Identificador inválido");
+        }
+
+        database.inTransaction(connection -> {
+            Transaction transaction = transactions.findById(connection, id)
+                .orElseThrow(() ->
+                    new IllegalArgumentException("Movimiento no encontrado")
+                );
+
+            reverseTransaction(connection, transaction);
+
+            if (!transactions.delete(connection, id)) {
+                throw new IllegalStateException(
+                    "No se pudo eliminar el movimiento"
+                );
+            }
+        });
+    }
+
+    private void reverseTransaction(Connection connection, Transaction transaction)
+            throws SQLException {
+        BigDecimal amount = transaction.getAmount();
+
+        switch (transaction.getType()) {
+            case INCOME -> withdrawForReversal(
+                connection, transaction.getToAccount(), amount
+            );
+
+            case EXPENSE -> {
+                Account account = requireAccount(
+                    connection, transaction.getFromAccount()
+                );
+
+                account.deposit(amount);
+                accounts.save(connection, account);
+            }
+
+            case TRANSFER -> {
+                withdrawForReversal(
+                    connection, transaction.getToAccount(), amount
+                );
+
+                Account origin = requireAccount(
+                    connection, transaction.getFromAccount()
+                );
+
+                origin.deposit(amount);
+                accounts.save(connection, origin);
+            }
+        }
+    }
+
+    private void withdrawForReversal(
+        Connection connection, Account account, BigDecimal amount
+    ) throws SQLException {
+        Account current = requireAccount(connection, account);
+
+        if (!current.withdraw(amount)) {
+            throw new IllegalArgumentException(
+                "Saldo insuficiente para revertir el movimiento."
+            );
+        }
+
+        accounts.save(connection, current);
+}
 }
