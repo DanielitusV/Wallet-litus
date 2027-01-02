@@ -120,4 +120,86 @@ public class PersistentWalletServiceTest {
             () -> service.renameAccount("invalid-id", "BNB")
         );
     }
+    
+    @Test
+    public void shouldUseCurrentBalanceForIncome() throws Exception {
+        PersistentWalletService service = new PersistentWalletService(
+            new Database(tempDir.resolve("wallet.db"))
+        );
+
+        Account account = service.createAccount("Efectivo", new BigDecimal("100"));
+
+        service.registerIncome(account, new BigDecimal("50"));
+        service.registerIncome(account, new BigDecimal("20"));
+
+        assertEquals(
+            new BigDecimal("170"),
+            service.getAccounts().getFirst().getBalance()
+        );
+    }
+
+    @Test
+    public void shouldRejectExpenseUsingOutdatedBalance() throws Exception {
+        PersistentWalletService service = new PersistentWalletService(
+            new Database(tempDir.resolve("wallet.db"))
+        );
+
+        Account account = service.createAccount("Efectivo", new BigDecimal("100"));
+
+        service.registerExpense(account, new BigDecimal("80"), "Comida");
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> service.registerExpense(account, new BigDecimal("50"), "Otros")
+        );
+
+        assertEquals(
+            new BigDecimal("20"),
+            service.getAccounts().getFirst().getBalance()
+        );
+
+        assertEquals(1, service.getTransactions().size());
+    }
+
+    @Test
+    public void shouldTransferUsingCurrentBalances() throws Exception {
+        PersistentWalletService service = new PersistentWalletService(
+            new Database(tempDir.resolve("wallet.db"))
+        );
+
+        Account cash = service.createAccount("Efectivo", new BigDecimal("100"));
+        Account bank = service.createAccount("BNB", BigDecimal.ZERO);
+
+        service.transfer(cash, bank, new BigDecimal("30"));
+        service.transfer(cash, bank, new BigDecimal("20"));
+
+        BigDecimal cashBalance = service.getAccounts().stream()
+            .filter(account -> account.getId().equals(cash.getId()))
+            .findFirst().orElseThrow().getBalance();
+
+        BigDecimal bankBalance = service.getAccounts().stream()
+            .filter(account -> account.getId().equals(bank.getId()))
+            .findFirst().orElseThrow().getBalance();
+
+        assertEquals(new BigDecimal("50"), cashBalance);
+        assertEquals(new BigDecimal("50"), bankBalance);
+    }
+
+    @Test
+    public void shouldRejectOperationsOnDeletedAccount() throws Exception {
+        PersistentWalletService service = new PersistentWalletService(
+            new Database(tempDir.resolve("wallet.db"))
+        );
+
+        Account account = service.createAccount("Efectivo", BigDecimal.ZERO);
+        service.deleteAccount(account.getId());
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> service.registerIncome(account, BigDecimal.TEN)
+        );
+
+        assertEquals(0, service.getAccounts().size());
+        assertEquals(0, service.getTransactions().size());
+    }
 }

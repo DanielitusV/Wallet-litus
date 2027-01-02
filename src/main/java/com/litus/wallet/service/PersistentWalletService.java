@@ -6,6 +6,7 @@ import com.litus.wallet.persistence.AccountRepository;
 import com.litus.wallet.persistence.Database;
 import com.litus.wallet.persistence.TransactionRepository;
 
+import java.sql.Connection;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
@@ -39,58 +40,45 @@ public class PersistentWalletService {
     }
 
     public void registerIncome(Account account, BigDecimal amount) throws SQLException {
-        Account updated = copy(account);
-        WalletService service = new WalletService();
-        service.registerIncome(updated, amount);
-
-        Transaction transaction = service.getTransactions().getFirst();
         database.inTransaction(connection -> {
-            accounts.save(connection, updated);
-            transactions.save(connection, transaction);
-        });
+            Account current = requireAccount(connection, account);
 
-        account.deposit(amount);
+            WalletService service = new WalletService();
+            service.registerIncome(current, amount);
+
+            accounts.save(connection, current);
+            transactions.save(connection, service.getTransactions().getFirst());
+        });
     }
 
-    public void registerExpense(Account account, BigDecimal amount, String category)
-            throws SQLException{
-        Account updated = copy(account);
-        WalletService service = new WalletService();
-        service.registerExpense(updated, amount, category);
-
-        Transaction transaction = service.getTransactions().getFirst();
+    public void registerExpense(Account account, BigDecimal amount, String category) throws SQLException{
         database.inTransaction(connection -> {
-            accounts.save(connection, updated);
-            transactions.save(connection, transaction);
-        });
+            Account current = requireAccount(connection, account);
 
-        account.withdraw(amount);
+            WalletService service = new WalletService();
+            service.registerExpense(current, amount, category);
+
+            accounts.save(connection, current);
+            transactions.save(connection, service.getTransactions().getFirst());
+        });
     }
 
     public void transfer(Account from, Account to, BigDecimal amount) throws SQLException {
-        if (from == null || to == null) {
-            throw new IllegalArgumentException("Las cuentas son obligatorias");
-        }
-
-        if (from.getId().equals(to.getId())) {
-            throw new IllegalArgumentException("Las cuentas deben ser diferentes");
-        }
-
-        Account updatedFrom = copy(from);
-        Account updatedTo = copy(to);
-
-        WalletService service = new WalletService();
-        service.transfer(updatedFrom, updatedTo, amount);
-        Transaction transaction = service.getTransactions().getFirst();
-
         database.inTransaction(connection -> {
-            accounts.save(connection, updatedFrom);
-            accounts.save(connection, updatedTo);
-            transactions.save(connection, transaction);
-        });
+            Account currentFrom = requireAccount(connection, from);
+            Account currentTo = requireAccount(connection, to);
 
-        from.withdraw(amount);
-        to.deposit(amount);
+            if(currentFrom.getId().equals(currentTo.getId())) {
+                throw new IllegalArgumentException("Las cuentas deben ser diferentes");
+            }
+
+            WalletService service = new WalletService();
+            service.transfer(currentFrom, currentTo, amount);
+
+            accounts.save(connection, currentFrom);
+            accounts.save(connection, currentTo);
+            transactions.save(connection, service.getTransactions().getFirst());
+        });
     }
 
     public void deleteAccount(String id) throws SQLException {
@@ -114,13 +102,13 @@ public class PersistentWalletService {
         });
     }
 
-    private Account copy(Account account) {
-        Objects.requireNonNull(account, "Cuenta obligatoria");
+    private Account requireAccount(Connection connection, Account account) throws SQLException {
+        if (account == null) {
+            throw new IllegalArgumentException("Cuenta inválida");
+        }
 
-        return new Account(
-                account.getId(),
-                account.getName(),
-                account.getBalance()
+        return accounts.findById(connection, account.getId()).orElseThrow(() ->
+            new IllegalArgumentException("Cuenta no encontrada")
         );
     }
 
